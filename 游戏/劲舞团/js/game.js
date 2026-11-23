@@ -131,7 +131,8 @@ const Game = {
         Judge.holdTick(this.state);
         FX.combo(this.state.combo);
       } else {
-        n.holdDone = true;
+        n.held = false;
+        n.breakAt = now;
         Judge.apply(this.state, "miss");
         this._feedback(lane, "miss");
       }

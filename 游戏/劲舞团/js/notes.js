@@ -89,7 +89,8 @@ const Notes = {
       if (n.hit && !n.hold) continue;
       if (n.missed && !n.hold) continue;
       if (n.hold && n.holdDone) continue;
-      const y = this.yOf(n.t, now);
+      const headT = n.breakAt ? Math.max(n.t, n.breakAt) : n.t;
+      const y = this.yOf(headT, now);
       const endY = n.hold ? this.yOf(n.t + n.dur, now) : y;
       if (y < -40 && endY < -40) continue;
       if (y > h + 40 && (!n.hold || endY > h + 40)) continue;
@@ -102,6 +103,13 @@ const Notes = {
     const x = this.laneX(n.lane);
     const color = CFG.LANE_COLORS[n.lane];
     const holding = n.hold && n.held && !n.holdDone;
+
+    if (holding) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, this.w, this.hitY);
+      ctx.clip();
+    }
 
     if (n.hold) {
       const top = Math.min(y, endY);
@@ -124,12 +132,13 @@ const Notes = {
     this._arrow(ctx, x, y, n.lane, 10);
     ctx.fillStyle = "rgba(255,255,255,0.85)";
     ctx.fill();
+    if (holding) ctx.restore();
   },
 
   _arrow(ctx, x, y, lane, s) {
     ctx.save();
     ctx.translate(x, y);
-    const rot = [Math.PI / 2, Math.PI, 0, -Math.PI / 2][lane];
+    const rot = [-Math.PI / 2, Math.PI, 0, Math.PI / 2][lane];
     ctx.rotate(rot);
     ctx.moveTo(0, -s);
     ctx.lineTo(s * 0.7, s * 0.2);

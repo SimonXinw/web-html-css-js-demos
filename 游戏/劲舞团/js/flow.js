@@ -6,7 +6,6 @@ const Flow = {
       if (n.hit || n.missed) continue;
       if (now - n.t <= CFG.WINDOWS.cool) continue;
       n.missed = true;
-      if (n.hold) n.holdDone = true;
       Judge.apply(game.state, "miss");
       lane = n.lane;
       missed += 1;
