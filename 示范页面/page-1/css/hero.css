@@ -1,0 +1,162 @@
+.hero {
+  position: relative;
+  height: calc(100svh - var(--bar-h));
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg-2);
+}
+.hero__slides {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.hero.is-dragging { user-select: none; -webkit-user-select: none; }
+.hero.is-dragging .hero__slides { cursor: grabbing; }
+.hs__media img { -webkit-user-drag: none; }
+
+.hs {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  visibility: hidden;
+  transition: visibility 0s 1s;
+}
+.hs.is-on { z-index: 1; visibility: visible; transition: none; }
+
+.hs__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  translate: 0 var(--py, 0);
+  transition: opacity 1s var(--ease);
+}
+.hs.is-on .hs__media { opacity: 1; }
+.hs__media img,
+.hs__media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--posM);
+}
+.hs__media::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--py, 0px) - 2px);
+  z-index: 1;
+  height: clamp(5rem, 22%, 12rem);
+  background: linear-gradient(180deg,
+    rgba(246, 246, 246, 0) 0%, rgba(246, 246, 246, .18) 30%, rgba(246, 246, 246, .5) 58%,
+    rgba(246, 246, 246, .84) 82%, var(--page) 100%);
+  pointer-events: none;
+}
+.hs__media video { opacity: 0; transition: opacity 1.2s; }
+.hs__media video.is-playing { opacity: 1; }
+.hs__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(246, 246, 246, .94) 0%, rgba(246, 246, 246, .8) 42%, rgba(246, 246, 246, 0) 62%,
+    rgba(246, 246, 246, 0) 86%, rgba(246, 246, 246, .88) 100%);
+}
+
+.hs__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 5.25rem var(--pad) 4.75rem;
+  opacity: var(--fade, 1);
+}
+.hs__copy > * {
+  opacity: 0;
+  translate: 0 1rem;
+  transition: opacity .25s, translate .25s;
+}
+.is-ready .hs.is-on .hs__copy > * {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity .7s var(--dl, .3s), translate .9s var(--dl, .3s) var(--ease);
+}
+.hs__copy > :nth-child(2) { --dl: .38s; }
+.hs__copy > :nth-child(3) { --dl: .46s; }
+.hs__copy > :nth-child(4) { --dl: .54s; }
+.hs__copy > :nth-child(5) { --dl: .62s; }
+.hs__copy > :nth-child(6) { --dl: .7s; }
+
+.hs__badge {
+  display: inline-flex;
+  align-items: center;
+  height: 1.5rem;
+  padding: 0 0.625rem;
+  border-radius: var(--r-pill);
+  background: var(--text);
+  color: #FFF;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+.hs__title {
+  margin-top: 0.75rem;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -.03em;
+}
+.hs__title span,
+.hs__title em { display: block; font-style: normal; }
+.hs__title em { color: var(--volt); }
+.hs__desc {
+  max-width: 20rem;
+  margin-top: 0.625rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgba(34, 34, 34, .8);
+  text-wrap: pretty;
+}
+.hs__price { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.875rem; }
+.hs__price b { font-size: 1.5rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.hs__price s { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.hs__price i {
+  display: inline-flex;
+  align-items: center;
+  height: 1.375rem;
+  padding: 0 0.5rem;
+  border-radius: var(--r-pill);
+  background: var(--volt);
+  font-size: 0.6875rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.hs__cta { display: flex; gap: 0.5rem; width: 100%; margin-top: 1rem; }
+.hbtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: var(--r-pill);
+  background: var(--text);
+  border: 1.5px solid var(--text);
+  color: #FFF;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hbtn--line {
+  background: rgba(255, 255, 255, .6);
+  border-color: rgba(34, 34, 34, .25);
+  color: var(--text);
+  backdrop-filter: blur(0.5rem);
+  -webkit-backdrop-filter: blur(0.5rem);
+}
+.hs__meta { margin-top: 0.75rem; font-size: 0.75rem; color: var(--muted); }
+.hs__meta b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }

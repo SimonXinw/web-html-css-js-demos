@@ -1,0 +1,138 @@
+@media (max-aspect-ratio: 999/1000) {
+  .nav__menu .nav__caret {
+    display: block;
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-right: -0.125rem;
+    rotate: -90deg;
+    transition: rotate .4s var(--ease), stroke .25s;
+  }
+  .nav__menu > a.is-open { color: var(--volt); border-bottom-color: transparent; }
+  .is-open .nav__caret { rotate: 0deg; stroke: var(--volt); }
+
+  .mnav {
+    display: grid;
+    flex: none;
+    grid-template-rows: 0fr;
+    grid-template-columns: minmax(0, 1fr);
+    border-bottom: 1px solid transparent;
+    transition: grid-template-rows .45s var(--ease), border-color .3s, opacity .2s, transform .3s var(--ease);
+  }
+  .menu-open .nav__menu > .mnav {
+    transition: grid-template-rows .45s var(--ease), border-color .3s, opacity .4s var(--md), transform .5s var(--md) var(--ease);
+  }
+  .is-open + .mnav { grid-template-rows: 1fr; border-bottom-color: var(--line); }
+  .mnav__inner { min-height: 0; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); overflow: hidden; }
+  .mnav__body {
+    padding: 0 0 1rem;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .is-open + .mnav .mnav__body { opacity: 1; transition: opacity .35s .1s; }
+
+  .mnav__tabs {
+    position: relative;
+    display: flex;
+    padding: 0.1875rem;
+    border-radius: var(--r-md);
+    background: var(--bg-2);
+  }
+  .mnav__pill {
+    position: absolute;
+    top: 0.1875rem;
+    bottom: 0.1875rem;
+    left: 0;
+    width: var(--pw, 0);
+    border-radius: var(--r-sm);
+    background: var(--bg);
+    box-shadow: 0 1px 0.25rem rgba(34, 34, 34, .08);
+    translate: var(--px, 0) 0;
+    transition: translate .4s var(--ease), width .4s var(--ease);
+  }
+  .mnav__tab {
+    position: relative;
+    flex: 1;
+    height: 2rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted);
+    transition: color .3s;
+  }
+  .mnav__tab i { margin-left: 0.25rem; font-style: normal; font-weight: 500; opacity: .6; }
+  .mnav__tab.is-on { color: var(--text); }
+
+  .mnav__panels { margin-top: 0.5rem; }
+  .mnav__panel { display: none; }
+  .mnav__panel.is-on { display: block; }
+  .mnav__track { display: grid; }
+  .mnav__card,
+  .mnav__all { animation: mnav-in .45s var(--d, 0s) var(--ease) both; }
+  .mnav__card:nth-child(2) { --d: .05s; }
+  .mnav__card:nth-child(3) { --d: .1s; }
+  .mnav__card:nth-child(4) { --d: .15s; }
+  .mnav__all { --d: .12s; }
+  .mnav__card {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.5rem 0;
+    transition: opacity .2s;
+  }
+  .mnav__card:active { opacity: .6; }
+  .mnav__pic {
+    flex: none;
+    width: 4.5rem;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-sm);
+    background: var(--bg-2);
+    overflow: hidden;
+  }
+  .mnav__pic img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+  .mnav__info { display: grid; gap: 0.125rem; min-width: 0; }
+  .mnav__info b { display: flex; align-items: center; gap: 0.375rem; font-size: 0.875rem; font-weight: 600; }
+  .mnav__tag {
+    font-size: 0.6875rem;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--volt);
+  }
+  .mnav__price { display: flex; gap: 0.375rem; font-size: 0.8125rem; color: var(--muted); }
+  .mnav__price em { font-style: normal; color: var(--text); }
+  .mnav__all {
+    display: inline-block;
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .mnav-foot {
+    flex: none;
+    margin-top: auto;
+    padding-top: 1.75rem;
+  }
+  .mnav-foot__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+  .mnav-foot__btn {
+    display: grid;
+    place-items: center;
+    height: 2.75rem;
+    border: 1px solid rgba(34, 34, 34, .16);
+    border-radius: var(--r-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: scale .2s var(--ease), background .2s;
+  }
+  .mnav-foot__btn.is-solid { border-color: var(--text); background: var(--text); color: #FFF; }
+  .mnav-foot__btn:active { scale: .97; }
+  .mnav-foot p { margin-top: 0.875rem; text-align: center; font-size: 0.75rem; color: var(--muted); }
+}
+
+@keyframes mnav-in {
+  from { opacity: 0; transform: translateY(0.375rem); }
+  to { opacity: 1; transform: none; }
+}

@@ -1,0 +1,151 @@
+.cart {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  visibility: hidden;
+  transition: visibility 0s .55s;
+}
+.cart.is-on { visibility: visible; transition: none; }
+.cart__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 34, 34, .42);
+  backdrop-filter: blur(0.25rem);
+  -webkit-backdrop-filter: blur(0.25rem);
+  opacity: 0;
+  transition: opacity .45s var(--ease);
+}
+.cart.is-on .cart__scrim { opacity: 1; }
+
+.cart__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--bg);
+  box-shadow: -1.5rem 0 4rem rgba(34, 34, 34, .18);
+  translate: 100% 0;
+  transition: translate .55s var(--ease);
+  overflow: hidden;
+}
+.cart.is-on .cart__panel { translate: 0 0; }
+
+.cart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem var(--pad) 0.875rem;
+}
+.cart__head h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  font-family: var(--font-en);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.cart__count {
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3125rem;
+  border-radius: var(--r-pill);
+  background: var(--volt);
+  color: #FFF;
+  font-family: "Inter", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+}
+.cart__x {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: rotate .4s var(--ease), border-color .3s, color .3s;
+}
+.cart__x svg { width: 1.125rem; height: 1.125rem; }
+.cart__x:active { scale: .92; }
+
+.cart__ship {
+  margin: 0 var(--pad);
+  padding: 0.75rem 1rem 0.875rem;
+  border-radius: var(--r-md);
+  background: var(--page);
+}
+.cart__ship-txt { font-size: 0.8125rem; color: var(--muted); }
+.cart__ship-txt b { font-weight: 700; color: var(--text); }
+.cart__ship.is-done .cart__ship-txt b { color: var(--volt); }
+.cart__bar { display: block; height: 0.25rem; margin-top: 0.5rem; border-radius: var(--r-pill); background: var(--bg-3); overflow: hidden; }
+.cart__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--volt);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .6s var(--ease);
+}
+.is-empty .cart__ship, .is-empty .cart__count { display: none; }
+
+.cart__body {
+  flex: 1;
+  min-height: 0;
+  padding: 0.25rem var(--pad) 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cart__foot {
+  padding: 1rem var(--pad) calc(1rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.cart__sum { display: grid; gap: 0.375rem; font-size: 0.8125rem; }
+.cart__sum div { display: flex; justify-content: space-between; }
+.cart__sum dt { color: var(--muted); }
+.cart__sum dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cart__go {
+  width: 100%;
+  height: 3.25rem;
+  margin-top: 0.875rem;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+.cart__go b { font-variant-numeric: tabular-nums; }
+.cart__go svg { width: 1rem; height: 1rem; transition: translate .3s var(--ease); }
+.cart__go:disabled { cursor: progress; opacity: .8; }
+.cart__note { margin-top: 0.625rem; text-align: center; font-size: 0.6875rem; color: rgba(34, 34, 34, .45); }
+.is-empty .cart__foot { display: none; }
+
+@media (hover: hover) {
+  .cart__x:hover { rotate: 90deg; border-color: var(--volt); color: var(--volt); }
+  .cart__go:hover svg { translate: 0.1875rem 0; }
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .cart__panel {
+    top: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 27rem;
+    border-radius: 1.5rem;
+    translate: calc(100% + 1rem) 0;
+  }
+  .cart__head { padding: 1.5rem 1.75rem 1.125rem; }
+  .cart__head h2 { font-size: 2rem; }
+  .cart__ship { margin: 0 1.75rem; }
+  .cart__body { padding: 0.25rem 1.75rem 1.5rem; }
+  .cart__foot { padding: 1.25rem 1.75rem 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart__panel, .cart__scrim { transition-duration: .01s; }
+}

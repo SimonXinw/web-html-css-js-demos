@@ -1,0 +1,73 @@
+.hero__ctrl {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: var(--fade, 1);
+}
+.hero__dots { display: flex; gap: 0.375rem; }
+.hero__dots button {
+  position: relative;
+  overflow: hidden;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--r-pill);
+  background: rgba(34, 34, 34, .2);
+  transition: width .5s var(--ease), background .3s;
+}
+.hero__dots button.is-on {
+  width: 2.25rem;
+  background: rgba(34, 34, 34, .16);
+}
+.hero__dots button.is-on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0;
+  border-radius: inherit;
+  background: var(--volt);
+  transition: none;
+}
+.hero__dots button.is-on.is-run::after {
+  width: 100%;
+  transition: width var(--cd, 6.5s) linear;
+}
+.hero__count {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.hero__count b { color: var(--text); }
+.hero__arrows { display: none; gap: 0.5rem; }
+@media (min-aspect-ratio: 1/1) {
+  .hs__media img, .hs__media video { object-position: var(--pos); }
+  .hs__media::after {
+    background:
+      linear-gradient(90deg, rgba(246, 246, 246, .96) 0%, rgba(246, 246, 246, .86) 30%, rgba(246, 246, 246, 0) 58%),
+      linear-gradient(0deg, rgba(246, 246, 246, .7) 0%, rgba(246, 246, 246, 0) 18%);
+  }
+  .hs__copy {
+    justify-content: center;
+    width: 52rem;
+    padding: 4.5rem var(--pad) 4rem;
+  }
+  .hs__badge { height: 1.75rem; padding: 0 0.75rem; font-size: 0.75rem; }
+  .hs__title { margin-top: 1.125rem; font-size: 3.5rem; line-height: 1.04; }
+  .hs__desc { max-width: 30rem; margin-top: 1rem; font-size: 0.9375rem; }
+  .hs__price { gap: 0.75rem; margin-top: 1.25rem; }
+  .hs__price b { font-size: 2.25rem; }
+  .hs__price s { font-size: 1rem; }
+  .hs__price i { height: 1.5rem; padding: 0 0.625rem; font-size: 0.75rem; }
+  .hs__cta { width: auto; gap: 0.625rem; margin-top: 1.5rem; }
+  .hbtn { flex: none; height: 3rem; padding: 0 1.5rem; font-size: 0.875rem; }
+  .hs__meta { margin-top: 1rem; font-size: 0.8125rem; }
+  .hero__ctrl { bottom: 2.25rem; gap: 1.5rem; }
+  .hero__count { margin-left: 0; }
+  .hero__arrows { display: flex; margin-left: auto; }
+}

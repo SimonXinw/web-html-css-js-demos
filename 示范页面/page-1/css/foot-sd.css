@@ -1,0 +1,37 @@
+@supports (animation-timeline: scroll()) {
+  @media not all and (min-aspect-ratio: 1/1) {
+    @media (prefers-reduced-motion: no-preference) {
+      main > section:last-child,
+      main > section:last-child::after,
+      .foot__in,
+      .foot__word {
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: var(--foot-s, 0px) var(--foot-e, 1px);
+      }
+      main > section:last-child {
+        transform-origin: 50% 100%;
+        will-change: transform;
+        animation-name: footPush;
+      }
+      main > section:last-child::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(34, 34, 34, 0) 0%, rgba(34, 34, 34, .5) 100%);
+        opacity: 0;
+        pointer-events: none;
+        animation-name: footShade;
+      }
+      .foot__in { will-change: transform, opacity; animation-name: footIn; }
+      .foot__word { animation-name: footWord; }
+    }
+  }
+}
+
+@keyframes footPush { to { transform: translate3d(0, calc(var(--foot-r, 0px) * .6), 0) scale(.92); } }
+@keyframes footShade { to { opacity: .7; } }
+@keyframes footIn { from { transform: translate3d(0, -3rem, 0); opacity: .4; } }
+@keyframes footWord { from { transform: translate3d(0, 2.5rem, 0); } }

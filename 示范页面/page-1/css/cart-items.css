@@ -1,0 +1,92 @@
+.cart__list { list-style: none; }
+.ci {
+  display: flex;
+  gap: 0.875rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  transition: opacity .3s, translate .4s var(--ease), height .4s var(--ease), padding .4s var(--ease), border-color .3s;
+}
+.cart.is-on .ci { animation: ci-in .5s var(--ease) both; }
+.cart.is-on .ci:nth-child(2) { animation-delay: .06s; }
+.cart.is-on .ci:nth-child(3) { animation-delay: .12s; }
+.cart.is-on .ci:nth-child(n+4) { animation-delay: .18s; }
+.ci.is-new { animation: ci-in .5s var(--ease) both; }
+.cart .ci.is-out { animation: none; height: 0 !important; padding: 0; opacity: 0; translate: 2rem 0; border-color: transparent; }
+.ci__pic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+  background: var(--page);
+  overflow: hidden;
+}
+.ci__pic img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.ci__pic.is-ico { color: var(--text); }
+.ci__pic.is-ico svg { width: 2rem; height: 2rem; }
+.ci__info { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 0.5rem; min-width: 0; }
+.ci__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+.ci__top b { display: block; font-size: 0.9375rem; font-weight: 700; line-height: 1.3; }
+.ci__top small { display: block; margin-top: 0.125rem; font-size: 0.75rem; color: var(--muted); }
+.ci__rm { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; margin: -0.375rem -0.375rem 0 0; border-radius: 50%; color: rgba(34, 34, 34, .45); transition: color .25s, background .25s; }
+.ci__rm svg { width: 1.0625rem; height: 1.0625rem; }
+.ci__rm:active { color: var(--volt); background: rgba(254, 84, 22, .08); }
+.ci__row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.ci__price { display: flex; align-items: baseline; gap: 0.375rem; font-variant-numeric: tabular-nums; }
+.ci__price em { display: inline-block; font-size: 0.9375rem; font-style: normal; font-weight: 700; }
+.ci__price s { font-size: 0.75rem; color: rgba(34, 34, 34, .4); }
+.ci.is-tick .ci__price em { animation: ci-tick .45s var(--ease); }
+
+.qty { display: flex; align-items: center; height: 2.125rem; border: 1px solid var(--line); border-radius: var(--r-pill); }
+.qty button { display: grid; place-items: center; width: 2.125rem; height: 100%; border-radius: 50%; transition: color .25s, scale .2s var(--ease); }
+.qty button svg { width: 0.875rem; height: 0.875rem; }
+.qty button:active { scale: .85; color: var(--volt); }
+.qty output { min-width: 1.25rem; text-align: center; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.cart__more { margin-top: 1.75rem; }
+.cart__more .eyebrow { font-size: 0.6875rem; }
+.cart__adds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; }
+.add {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1.75rem 0.625rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  text-align: left;
+  transition: border-color .3s, background .3s, scale .2s var(--ease);
+}
+.add:active { scale: .97; }
+.add__pic { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--r-sm); background: var(--page); }
+.add__pic svg { width: 1.375rem; height: 1.375rem; }
+.add__txt { display: grid; min-width: 0; }
+.add__txt b { overflow: hidden; font-size: 0.75rem; font-weight: 600; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
+.add__txt small { font-size: 0.75rem; color: var(--muted); }
+.add__plus { position: absolute; top: 0.375rem; right: 0.375rem; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--text); color: #FFF; transition: background .3s, rotate .4s var(--ease); }
+.add__plus svg { width: 0.75rem; height: 0.75rem; }
+.add.is-in { border-color: rgba(254, 84, 22, .35); background: rgba(254, 84, 22, .04); }
+.add.is-in .add__plus { background: var(--volt); rotate: 45deg; }
+
+.cart__empty { display: none; justify-items: center; padding: 3.5rem 0 1rem; text-align: center; }
+.is-empty .cart__empty { display: grid; animation: ci-in .5s var(--ease) both; }
+.cart__empty-ico { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--page); color: var(--text); }
+.cart__empty-ico svg { width: 2rem; height: 2rem; }
+.cart__empty b { margin-top: 1.25rem; font-size: 1.125rem; font-weight: 700; }
+.cart__empty p { margin-top: 0.375rem; font-size: 0.8125rem; color: var(--muted); }
+.cart__shop { flex: none; gap: 0.5rem; margin-top: 1.5rem; padding: 0 1.5rem; }
+.cart__shop svg { width: 0.875rem; height: 0.875rem; }
+
+.nav__badge.is-bump { animation: badge-bump .5s var(--ease); }
+
+@media (hover: hover) {
+  .ci__rm:hover { color: var(--volt); background: rgba(254, 84, 22, .08); }
+  .qty button:hover { color: var(--volt); }
+  .add:hover { border-color: var(--text); }
+}
+
+@keyframes ci-in { from { opacity: 0; translate: 1.5rem 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes ci-tick { 40% { color: var(--volt); scale: 1.08; } }
+@keyframes badge-bump { 40% { scale: 1.45; } }

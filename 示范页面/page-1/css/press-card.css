@@ -1,0 +1,163 @@
+.pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 20em;
+  height: 27em;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: #FFF;
+  color: var(--text);
+  text-align: left;
+  box-shadow: 0 0 0 1px var(--line), 0 1.5rem 3rem -1.75rem rgba(34, 34, 34, .3);
+}
+.pcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 245, 245, .5);
+  transition: opacity .6s var(--ease);
+  pointer-events: none;
+}
+.pcard.is-on::after { opacity: 0; }
+.pcard.is-on { box-shadow: 0 0 0 1px rgba(34, 34, 34, .06), 0 2.5rem 4.5rem -2rem rgba(34, 34, 34, .38); }
+.pcard__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(60% 50% at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .55), transparent 70%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity .4s var(--ease);
+  pointer-events: none;
+}
+.pcard__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3em;
+  height: 2em;
+  padding: 0 0.8em;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+}
+.pcard__bar i { width: 0.45em; height: 0.45em; border-radius: 50%; background: #DEDEDE; }
+.pcard__bar em {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  margin-left: 0.6em;
+  padding: 0.25em 0.9em;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: #FFF;
+  color: var(--muted);
+  font-size: 0.55em;
+  font-style: normal;
+  white-space: nowrap;
+}
+.pcard__bar svg { flex: none; width: 1.1em; height: 1.1em; }
+.pcard__nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.75em 1.1em;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85em;
+}
+.pcard__menu { display: flex; flex: 1; justify-content: flex-end; gap: 0.5em; }
+.pcard__menu i { width: 1.6em; height: 0.3em; border-radius: var(--r-pill); background: var(--bg-3); }
+.pcard__nav b {
+  padding: 0.45em 0.9em;
+  border-radius: var(--r-pill);
+  background: var(--text);
+  color: #FFF;
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.pcard__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5em;
+  min-height: 0;
+  padding: 1em 1.1em;
+  overflow: hidden;
+}
+.pcard__body > * { flex: none; }
+.pcard__tag {
+  font-size: 0.55em;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pcard__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1.05em;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.pcard__by { display: flex; align-items: center; gap: 0.6em; font-size: 0.55em; color: var(--muted); }
+.pcard__ava { width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--bg-3); box-shadow: inset 0 0 0 0.35em var(--bg-2); }
+.pcard__img {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-top: 0.2em;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--bg-3);
+}
+.pcard__img img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease); }
+.pcard.is-on .pcard__img img { scale: 1.05; }
+.pcard__img b {
+  position: absolute;
+  left: 0.6em;
+  bottom: 0.6em;
+  padding: 0.35em 0.8em;
+  border-radius: var(--r-pill);
+  background: var(--text);
+  color: #FFF;
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.pcard__dek {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.6em;
+  line-height: 1.55;
+  color: var(--muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.pcard__lines { display: flex; flex-direction: column; gap: 0.45em; margin-top: 0.15em; }
+.pcard__lines i { height: 0.38em; border-radius: var(--r-pill); background: var(--bg-3); }
+.pcard__lines i:nth-child(2) { width: 92%; }
+.pcard__lines i:nth-child(3) { width: 64%; }
+
+.press__mark { line-height: 1; white-space: nowrap; }
+.press__mark--electrek { font-size: 1em; font-weight: 800; letter-spacing: -.03em; }
+.press__mark--wired {
+  padding: 0.2em 0.35em;
+  border: 1.5px solid currentColor;
+  font-family: var(--font-en);
+  font-size: 0.85em;
+  letter-spacing: .12em;
+}
+.press__mark--forbes { font-family: Georgia, "Times New Roman", serif; font-size: 1.2em; font-weight: 700; letter-spacing: -.02em; }
+.press__mark--outside { font-family: var(--font-en); font-size: 1.05em; letter-spacing: .06em; }
+.press__mark--verge { font-family: var(--font-en); font-size: 0.95em; letter-spacing: .04em; font-style: italic; }
+.press__mark--bicycling { font-family: Georgia, "Times New Roman", serif; font-size: 1.1em; font-weight: 700; font-style: italic; letter-spacing: -.02em; }
+.press__mark--techcrunch { font-size: 0.95em; font-weight: 800; letter-spacing: -.04em; }
+.press__mark--gq { font-family: Didot, "Bodoni MT", Georgia, serif; font-size: 1.4em; font-weight: 700; letter-spacing: -.02em; }
