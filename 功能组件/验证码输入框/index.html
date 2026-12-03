@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>验证码输入框</title>
+<link rel="stylesheet" href="./index.css" />
+</head>
+<body>
+  <form class="card" id="form" autocomplete="off">
+    <div class="icon">🔐</div>
+    <h1>输入验证码</h1>
+    <p class="tip">验证码已发送至手机 <b>138 **** 8888</b><br />请输入 6 位数字验证码</p>
+
+    <div class="otp" id="otp">
+      <input id="field" type="text" inputmode="numeric" pattern="[0-9]*"
+             autocomplete="one-time-code" aria-label="验证码" />
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+
+    <button class="submit" id="submit" type="submit" disabled>验 证</button>
+    <button class="resend" id="resend" type="button" disabled></button>
+    <p class="demo">演示：正确验证码为 123456</p>
+  </form>
+
+<script src="./index.js"></script>
+</body>
+</html>
